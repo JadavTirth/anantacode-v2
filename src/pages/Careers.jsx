@@ -102,6 +102,14 @@ function ApplyModal({ role, onClose }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', portfolio: '', message: '' });
   const [status, setStatus] = useState('idle');
 
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const handleSubmit = async (e) => {
@@ -131,6 +139,9 @@ function ApplyModal({ role, onClose }) {
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="apply-modal-title"
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 40 }}
@@ -138,13 +149,20 @@ function ApplyModal({ role, onClose }) {
           className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl"
         >
           {/* Header */}
-          <div className="p-6 border-b border-gray-100 flex items-start justify-between">
+          <div className="p-6 border-b border-gray-100 flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow mb-1">Apply Now</p>
-              <h3 className="text-xl font-bold text-gray-900">{role.title}</h3>
+              <h3 id="apply-modal-title" className="text-xl font-bold text-gray-900">{role.title}</h3>
               <p className="text-sm text-gray-500 mt-1">{role.type} · {role.location}</p>
             </div>
-            <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-2xl leading-none mt-1">×</button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close application modal"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-700 text-2xl leading-none flex-shrink-0"
+            >
+              ×
+            </button>
           </div>
 
           {status === 'sent' ? (
@@ -168,7 +186,7 @@ function ApplyModal({ role, onClose }) {
                     type={type} required={label.includes('*')}
                     placeholder={placeholder} value={form[key]}
                     onChange={set(key)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-transparent transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-transparent transition-all"
                   />
                 </div>
               ))}
@@ -177,7 +195,7 @@ function ApplyModal({ role, onClose }) {
                 <textarea
                   required rows={4} placeholder="Tell us about yourself, your experience, and why this role excites you..."
                   value={form.message} onChange={set('message')}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-transparent transition-all resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-300 focus:border-transparent transition-all resize-none"
                 />
               </div>
               {status === 'error' && (
@@ -230,8 +248,9 @@ function RoleCard({ role, onApply }) {
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
             <button
+              type="button"
               onClick={(e) => { e.stopPropagation(); onApply(role); }}
-              className="btn-primary text-sm py-2 px-5"
+              className="btn-primary text-sm py-2.5 px-5 min-h-[44px]"
             >
               Apply
             </button>
@@ -312,7 +331,7 @@ export default function Careers() {
         <div className="container-main relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <p className="eyebrow mb-6">We're Hiring</p>
-            <h1 className="text-4xl md:text-6xl font-extrabold font-heading leading-tight mb-6"
+            <h1 className="text-4xl md:text-6xl font-extrabold font-heading leading-tight mb-6 text-white"
               style={{ letterSpacing: '-0.03em' }}>
               Build the future of<br />
               <span className="text-gradient">digital India</span> with us.
@@ -335,7 +354,7 @@ export default function Careers() {
             className="grid grid-cols-3 gap-6 mt-16 max-w-lg mx-auto"
           >
             {[
-              { n: '10+', l: 'Projects Shipped' },
+              { n: '20+', l: 'Projects Delivered' },
               { n: '3', l: 'Core Products' },
               { n: '100%', l: 'Remote Friendly' },
             ].map((s) => (
@@ -387,7 +406,7 @@ export default function Careers() {
           <div className="flex flex-wrap gap-2 justify-center mb-10">
             {FILTERS.map((f) => (
               <button key={f} onClick={() => setFilter(f)}
-                className={`text-sm font-semibold px-4 py-2 rounded-full border transition-all duration-200 ${
+                className={`text-sm font-semibold px-4 py-2.5 min-h-[44px] rounded-full border transition-all duration-200 ${
                   filter === f
                     ? 'bg-gradient-brand text-white border-transparent shadow-red-glow'
                     : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'
@@ -419,7 +438,7 @@ export default function Careers() {
       <section className="py-20 px-4" style={{ background: 'linear-gradient(135deg,#FF3B3B 0%,#7F1D1D 100%)' }}>
         <div className="container-main text-center text-white">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl md:text-4xl font-extrabold font-heading mb-4">Don't see your role?</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold font-heading mb-4 text-white">Don't see your role?</h2>
             <p className="text-white/75 max-w-md mx-auto mb-8 text-lg">
               We're always looking for talented people. Send us a general application and we'll keep you in mind.
             </p>

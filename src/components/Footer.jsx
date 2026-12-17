@@ -1,23 +1,30 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { GitBranch, Mail, MapPin } from './Icons';
 
 const footerLinks = {
   Services: [
-    { label: 'Cyber Security',          href: '/services/cyber-security' },
-    { label: 'Mobile Apps Development', href: '/services/mobile-apps' },
-    { label: 'Web Development',         href: '#services' },
-    { label: 'Cloud & DevOps',          href: '#services' },
-    { label: 'UI/UX Design',            href: '#services' },
-    { label: 'API Development',         href: '#services' },
+    { label: 'Cyber Security',          to: '/services/cyber-security' },
+    { label: 'Mobile Apps Development', to: '/services/mobile-apps' },
+    { label: 'Web Development',         to: '/#services' },
+    { label: 'Cloud & DevOps',          to: '/#services' },
+    { label: 'UI/UX Design',            to: '/#services' },
+    { label: 'API Development',         to: '/#services' },
   ],
   Company: [
-    { label: 'Our Process', href: '#process' },
-    { label: 'Projects',    href: '#projects' },
-    { label: 'About Us',    href: '#' },
-    { label: 'Contact',     href: '#contact' },
-    { label: 'Careers',     href: '/careers' },
+    { label: 'About Us',    to: '/about' },
+    { label: 'Our Process', to: '/#process' },
+    { label: 'Projects',    to: '/#projects' },
+    { label: 'Contact',     to: '/#contact' },
+    { label: 'Careers',     to: '/careers' },
   ],
 };
+
+const socialIcons = [
+  { Icon: GitBranch, label: 'View featured projects', to: '/#projects' },
+  { Icon: Mail, label: 'Email hr@anantacode.in', href: 'mailto:hr@anantacode.in' },
+  { Icon: MapPin, label: 'Office location and contact', to: '/#contact' },
+];
 
 export default function Footer() {
   const [nlEmail, setNlEmail] = useState('');
@@ -81,46 +88,66 @@ export default function Footer() {
               Engineering modern digital experiences for startups and businesses worldwide.
             </p>
             <div className="flex gap-3">
-              {[GitBranch, Mail, MapPin].map((Icon, i) => (
-                <a
-                  key={i} href="#"
-                  className="w-9 h-9 rounded-xl flex items-center justify-center
-                             transition-all duration-200"
-                  style={{
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    color: 'rgba(255,255,255,0.4)',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.background = 'rgba(255,59,59,0.15)';
-                    e.currentTarget.style.borderColor = 'rgba(255,59,59,0.4)';
-                    e.currentTarget.style.color = '#FF3B3B';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                    e.currentTarget.style.color = 'rgba(255,255,255,0.4)';
-                  }}
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
+              {socialIcons.map(({ Icon, label, to, href }) => {
+                const sharedClass =
+                  'w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200';
+                const sharedStyle = {
+                  background: 'rgba(255,255,255,0.06)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  color: 'rgba(255,255,255,0.55)',
+                };
+                const onEnter = (e) => {
+                  e.currentTarget.style.background = 'rgba(255,59,59,0.15)';
+                  e.currentTarget.style.borderColor = 'rgba(255,59,59,0.4)';
+                  e.currentTarget.style.color = '#FF3B3B';
+                };
+                const onLeave = (e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
+                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
+                  e.currentTarget.style.color = 'rgba(255,255,255,0.55)';
+                };
+                return href ? (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    className={sharedClass}
+                    style={sharedStyle}
+                    onMouseEnter={onEnter}
+                    onMouseLeave={onLeave}
+                  >
+                    <Icon size={17} />
+                  </a>
+                ) : (
+                  <Link
+                    key={label}
+                    to={to}
+                    aria-label={label}
+                    className={sharedClass}
+                    style={sharedStyle}
+                    onMouseEnter={onEnter}
+                    onMouseLeave={onLeave}
+                  >
+                    <Icon size={17} />
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
           {/* ── Links ── */}
           {Object.entries(footerLinks).map(([heading, links]) => (
             <div key={heading}>
-              <h4 className="font-bold text-white text-sm mb-5">{heading}</h4>
-              <ul className="flex flex-col gap-3">
+              <h4 className="font-bold text-white text-sm mb-4">{heading}</h4>
+              <ul className="flex flex-col gap-1">
                 {links.map((l) => (
                   <li key={l.label}>
-                    <a
-                      href={l.href}
-                      className="text-white/40 text-sm transition-colors duration-200 hover:text-white"
+                    <Link
+                      to={l.to}
+                      className="inline-block py-1.5 text-white/50 text-sm transition-colors duration-200 hover:text-white"
                     >
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -130,15 +157,16 @@ export default function Footer() {
           {/* ── Newsletter ── */}
           <div>
             <h4 className="font-bold text-white text-sm mb-3">Stay Updated</h4>
-            <p className="text-white/40 text-sm mb-4">
+            <p className="text-white/50 text-sm mb-4">
               Tips on web dev & cloud tech, delivered monthly.
             </p>
             <form className="flex flex-col gap-2" onSubmit={handleNewsletter}>
               <input
                 type="email" placeholder="Your email" required
+                aria-label="Email address for newsletter"
                 value={nlEmail}
                 onChange={(e) => setNlEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-white/25
+                className="w-full px-4 py-2.5 rounded-xl text-base sm:text-sm text-white placeholder-white/35
                            focus:outline-none focus:ring-2 transition-all"
                 style={{
                   background: 'rgba(255,255,255,0.06)',
@@ -150,7 +178,7 @@ export default function Footer() {
               <button
                 type="submit"
                 disabled={nlStatus === 'sending'}
-                className="py-2.5 rounded-xl text-sm font-bold text-white transition-all duration-200
+                className="min-h-[44px] py-2.5 rounded-xl text-sm font-bold text-white transition-all duration-200
                            hover:opacity-90 hover:-translate-y-0.5 disabled:opacity-60"
                 style={{ background: 'linear-gradient(135deg,#FF3B3B,#FF6B6B)' }}
               >
@@ -166,16 +194,22 @@ export default function Footer() {
         {/* ── Divider ── */}
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }} className="pt-6
              flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/25 text-xs">
+          <p className="text-white/40 text-xs">
             © {new Date().getFullYear()} AnantaCode. All rights reserved.
           </p>
           <div className="flex gap-5">
-            {['Privacy Policy', 'Terms of Service'].map((t) => (
-              <a key={t} href="#"
-                 className="text-white/25 text-xs hover:text-white/60 transition-colors duration-200">
-                {t}
-              </a>
-            ))}
+            <Link
+              to="/privacy-policy"
+              className="py-2 text-white/40 text-xs hover:text-white/80 transition-colors duration-200"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to="/terms-of-service"
+              className="py-2 text-white/40 text-xs hover:text-white/80 transition-colors duration-200"
+            >
+              Terms of Service
+            </Link>
           </div>
         </div>
       </div>

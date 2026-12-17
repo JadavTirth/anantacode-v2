@@ -29,7 +29,7 @@ export default function CyberSecurity() {
                   intelligence.
                 </p>
                 <div className="cs-hero-cta">
-                  <Link to="/contact" className="cs-btn cs-btn-r">
+                  <Link to="/#contact" className="cs-btn cs-btn-r">
                     Get Security Audit
                   </Link>
                   <a href="#cs-services" className="cs-btn cs-btn-w">
@@ -65,12 +65,12 @@ export default function CyberSecurity() {
                 </div>
                 <div className="cs-stat-row">
                   <div className="cs-stat">
-                    <div className="cs-stat-n">500+</div>
-                    <div className="cs-stat-l">Audits done</div>
+                    <div className="cs-stat-n">OWASP</div>
+                    <div className="cs-stat-l">Top 10 Audited</div>
                   </div>
                   <div className="cs-stat">
-                    <div className="cs-stat-n">98%</div>
-                    <div className="cs-stat-l">Threat detection</div>
+                    <div className="cs-stat-n">&lt;4hr</div>
+                    <div className="cs-stat-l">Response SLA</div>
                   </div>
                   <div className="cs-stat">
                     <div className="cs-stat-n">24/7</div>
@@ -154,20 +154,20 @@ export default function CyberSecurity() {
                 </div>
               </div>
               <div className="cs-approach-visual">
-                <div className="cs-av-big">98%</div>
-                <div className="cs-av-label">Threat Detection Accuracy</div>
+                <div className="cs-av-big">&lt;2ms</div>
+                <div className="cs-av-label">WAF Inspection Latency</div>
                 <div className="cs-av-row">
                   <div className="cs-av-item">
-                    <div className="cs-av-n">500+</div>
-                    <div className="cs-av-l">Audits</div>
+                    <div className="cs-av-n">OWASP</div>
+                    <div className="cs-av-l">Top 10 Ready</div>
                   </div>
                   <div className="cs-av-item">
                     <div className="cs-av-n">&lt;4hr</div>
                     <div className="cs-av-l">Response SLA</div>
                   </div>
                   <div className="cs-av-item">
-                    <div className="cs-av-n">0</div>
-                    <div className="cs-av-l">Data breaches</div>
+                    <div className="cs-av-n">DPDP</div>
+                    <div className="cs-av-l">Act Compliant</div>
                   </div>
                 </div>
               </div>
@@ -261,7 +261,7 @@ export default function CyberSecurity() {
             Get a free security assessment of your web application. No
             commitment, no fluff.
           </p>
-          <Link to="/contact" className="cs-btn-cta">
+          <Link to="/#contact" className="cs-btn-cta">
             Request Free Audit
           </Link>
         </section>

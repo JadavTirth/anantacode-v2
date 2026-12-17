@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send } from './Icons';
 
 const info = [
-  { Icon: Mail, label: 'Email', value: 'info@anantacode.in' },
+  { Icon: Mail, label: 'Email', value: 'hr@anantacode.in' },
   { Icon: Phone, label: 'Phone', value: '+91 78784-41277 | +91 95103-32132' },
   { Icon: MapPin, label: 'Location', value: 'Gandhinagar, India' },
 ];
@@ -74,7 +74,7 @@ export default function ContactSection() {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="John Doe"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50
-                             text-gray-900 text-sm placeholder-gray-400
+                             text-gray-900 text-base sm:text-sm placeholder-gray-400
                              focus:outline-none focus:border-red-primary focus:ring-2 focus:ring-red-primary/20
                              transition-all"
                 />
@@ -86,7 +86,7 @@ export default function ContactSection() {
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+91 8888229999"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50
-                             text-gray-900 text-sm placeholder-gray-400
+                             text-gray-900 text-base sm:text-sm placeholder-gray-400
                              focus:outline-none focus:border-red-primary focus:ring-2 focus:ring-red-primary/20
                              transition-all"
                 />
@@ -98,7 +98,7 @@ export default function ContactSection() {
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="john@gmail.com"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50
-                             text-gray-900 text-sm placeholder-gray-400
+                             text-gray-900 text-base sm:text-sm placeholder-gray-400
                              focus:outline-none focus:border-red-primary focus:ring-2 focus:ring-red-primary/20
                              transition-all"
                 />
@@ -110,7 +110,7 @@ export default function ContactSection() {
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Tell us about your project..."
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50
-                             text-gray-900 text-sm placeholder-gray-400 resize-vertical
+                             text-gray-900 text-base sm:text-sm placeholder-gray-400 resize-vertical
                              focus:outline-none focus:border-red-primary focus:ring-2 focus:ring-red-primary/20
                              transition-all"
                 />

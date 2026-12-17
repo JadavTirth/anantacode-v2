@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { ArrowUpRight } from './Icons';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { ArrowUpRight, Menu, X } from './Icons';
 import Shuffle from './Shuffle';
 import './HoverNav.css';
 
@@ -23,6 +23,7 @@ const NAV = [
       {
         heading: 'About Us',
         links: [
+          { label: 'About AnantaCode', href: '/about', route: true },
           { label: 'Our Process',      href: '#process' },
           { label: 'Projects',         href: '#projects' },
           { label: 'Why AnantaCode',   href: '#whyChooseUs' },
@@ -48,8 +49,10 @@ const NAV = [
 export default function HoverNav({ onCtaClick }) {
   const [active, setActive]   = useState(null);   // which nav item is hovered
   const [visible, setVisible] = useState(false);   // menu open
+  const [mobileOpen, setMobileOpen] = useState(false);
   const hideTimer = useRef(null);
   const navigate  = useNavigate();
+  const location  = useLocation();
 
   const open  = (label) => {
     clearTimeout(hideTimer.current);
@@ -64,20 +67,54 @@ export default function HoverNav({ onCtaClick }) {
   };
   const keep  = () => clearTimeout(hideTimer.current);
 
-  /* close on outside click */
+  /* close on outside click or Escape */
   useEffect(() => {
-    const fn = (e) => {
-      if (!e.target.closest('.hn-root')) { setVisible(false); setActive(null); }
+    const onMouseDown = (e) => {
+      if (!e.target.closest('.hn-root')) {
+        setVisible(false);
+        setActive(null);
+        setMobileOpen(false);
+      }
     };
-    document.addEventListener('mousedown', fn);
-    return () => document.removeEventListener('mousedown', fn);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setVisible(false);
+        setActive(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   const handleLink = (lnk) => {
-    setVisible(false); setActive(null);
-    if (lnk.route) { navigate(lnk.href); }
-    else if (lnk.href.startsWith('#')) {
-      const el = document.querySelector(lnk.href);
+    setVisible(false);
+    setActive(null);
+    setMobileOpen(false);
+    if (lnk.route) {
+      navigate(lnk.href);
+    } else if (lnk.href.startsWith('#')) {
+      if (location.pathname !== '/') {
+        navigate('/' + lnk.href);
+      } else {
+        const el = document.querySelector(lnk.href);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  const handleCta = () => {
+    setMobileOpen(false);
+    if (onCtaClick) {
+      onCtaClick();
+    } else if (location.pathname !== '/') {
+      navigate('/#contact');
+    } else {
+      const el = document.querySelector('#contact');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
   };
@@ -86,10 +123,10 @@ export default function HoverNav({ onCtaClick }) {
 
   return (
     <div className="hn-root">
-      <nav className="hn-bar">
+      <nav className="hn-bar" aria-label="Main navigation">
         {/* Logo */}
-        <Link to="/" className="hn-logo">
-          <img src="/logo.png" alt="AnantaCode" style={{ height: 44, width: 'auto', objectFit: 'contain' }} />
+        <Link to="/" className="hn-logo" onClick={() => setMobileOpen(false)}>
+          <img src="/logo.png" alt="AnantaCode" className="hn-logo-img" />
           <Shuffle
             text="AnantaCode"
             tag="span"
@@ -104,7 +141,8 @@ export default function HoverNav({ onCtaClick }) {
             triggerOnce={false}
             triggerOnHover={true}
             textAlign="left"
-            style={{ fontWeight: 700, fontSize: '22px', color: '#111', fontFamily: 'inherit', letterSpacing: '-0.01em' }}
+            className="hn-logo-text"
+            style={{ fontWeight: 700, color: '#111', fontFamily: 'inherit', letterSpacing: '-0.01em' }}
           />
         </Link>
 
@@ -116,6 +154,9 @@ export default function HoverNav({ onCtaClick }) {
               onMouseLeave={close}
             >
               <button
+                type="button"
+                aria-expanded={active === item.label && visible}
+                onClick={() => (active === item.label && visible ? (setVisible(false), setActive(null)) : open(item.label))}
                 className={`hn-link-btn ${active === item.label && visible ? 'hn-link-btn--active' : ''}`}
               >
                 {item.label}
@@ -132,13 +173,25 @@ export default function HoverNav({ onCtaClick }) {
           ))}
         </ul>
 
-        {/* CTA */}
-        <button className="hn-cta" onClick={onCtaClick}>
-          Let's Talk
-        </button>
+        {/* Right actions: CTA + Mobile Hamburger */}
+        <div className="hn-actions">
+          <button type="button" className="hn-cta" onClick={handleCta}>
+            Let's Talk
+          </button>
+
+          <button
+            type="button"
+            className="hn-mobile-btn"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
 
-      {/* ── Mega menu panel ── */}
+      {/* ── Mega menu panel (Desktop) ── */}
       {visible && activeItem && (
         <div
           className="hn-mega"
@@ -153,6 +206,7 @@ export default function HoverNav({ onCtaClick }) {
                   {col.links.map((lnk) => (
                     <li key={lnk.label}>
                       <button
+                        type="button"
                         className="hn-menu-link"
                         onClick={() => handleLink(lnk)}
                       >
@@ -164,6 +218,40 @@ export default function HoverNav({ onCtaClick }) {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* ── Mobile drawer ── */}
+      {mobileOpen && (
+        <div className="hn-mobile-drawer">
+          <div className="hn-mobile-drawer-inner">
+            {NAV.map((group) => (
+              <div key={group.label} className="hn-mobile-group">
+                <p className="hn-mobile-heading">{group.label}</p>
+                <div className="hn-mobile-links">
+                  {group.cols.flatMap((col) => col.links).map((lnk) => (
+                    <button
+                      key={lnk.label}
+                      type="button"
+                      className="hn-mobile-link"
+                      onClick={() => handleLink(lnk)}
+                    >
+                      <span>{lnk.label}</span>
+                      <ArrowUpRight size={15} className="hn-mobile-link-arrow" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <button
+              type="button"
+              className="hn-mobile-cta"
+              onClick={handleCta}
+            >
+              Let's Talk
+            </button>
           </div>
         </div>
       )}

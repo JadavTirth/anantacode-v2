@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import HoverNav from './components/HoverNav';
 import HeroSection from './components/HeroSection';
 import StatsSection from './components/StatsSection';
@@ -7,8 +7,8 @@ import ServicesSection from './components/ServicesSection';
 import WaveDivider from './components/WaveDivider';
 import ProcessSection from './components/ProcessSection';
 import ProjectsSection from './components/ProjectsSection';
-import CTABanner from './components/CTABanner';
 import WhyChooseUs from './components/WhyChooseUs';
+import MvpCalculator from './components/MvpCalculator';
 import TestimonialsSection from './components/TestimonialsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -16,6 +16,9 @@ import PopupForm from './components/PopupForm';
 import CyberSecurity from './pages/CyberSecurity';
 import MobileApps from './pages/MobileApps';
 import Careers from './pages/Careers';
+import About from './pages/About';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 
 /* ── Scroll progress indicator ── */
 function ScrollProgress() {
@@ -41,13 +44,23 @@ function ScrollProgress() {
 /* ── Home Page ── */
 function HomePage() {
   const [popupVisible, setPopupVisible] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-    const t = setTimeout(() => setPopupVisible(true), 3000);
-    return () => clearTimeout(t);
-  }, []);
+    
+    if (location.hash) {
+      const timer = setTimeout(() => {
+        const el = document.querySelector(location.hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 150);
+      return () => clearTimeout(timer);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
 
   return (
     <>
@@ -70,11 +83,11 @@ function HomePage() {
         {/* ── Projects ── */}
         <ProjectsSection />
 
-        {/* ── Mid-page CTA Banner ── */}
-        <CTABanner onCtaClick={() => setPopupVisible(true)} />
-
         {/* ── Why Choose Us ── */}
         <WhyChooseUs />
+
+        {/* ── Interactive MVP Planner & Calculator ── */}
+        <MvpCalculator onCtaClick={() => setPopupVisible(true)} />
 
         {/* ── Testimonials ── */}
         <TestimonialsSection />
@@ -95,6 +108,9 @@ export default function App() {
       <Route path="/services/cyber-security" element={<CyberSecurity />} />
       <Route path="/services/mobile-apps" element={<MobileApps />} />
       <Route path="/careers" element={<Careers />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/terms-of-service" element={<TermsOfService />} />
     </Routes>
   );
 }

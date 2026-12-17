@@ -21,7 +21,7 @@
   color: #fff;
   position: relative;
   overflow: hidden;
-  padding: 0 28px;
+  padding: 104px 0 64px;
 }
 .ma-hero-bg-blob {
   position: absolute;
@@ -52,8 +52,11 @@
   margin: 0 auto;
   width: 100%;
 }
+.ma-hero-grid > * {
+  min-width: 0;
+}
 .ma-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2.5px;
@@ -67,6 +70,7 @@
   line-height: 1.12;
   margin-bottom: 18px;
   letter-spacing: -0.03em;
+  color: #fff;
 }
 .ma-hero p {
   font-size: 1.05rem;
@@ -111,6 +115,10 @@
   font-size: 0.78rem;
   color: #888;
   line-height: 2;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .ma-hl { color: #e74c3c; }
 .ma-gr { color: #2ecc71; }
@@ -124,11 +132,12 @@
   margin-top: 20px;
 }
 .ma-stat {
-  flex: 1;
+  flex: 1 1 95px;
+  min-width: 0;
   background: #141414;
   border: 1px solid #222;
   border-radius: 8px;
-  padding: 16px;
+  padding: 16px 12px;
   text-align: center;
 }
 .ma-stat-n {
@@ -138,8 +147,8 @@
   font-family: 'Space Grotesk', sans-serif;
 }
 .ma-stat-l {
-  font-size: 0.68rem;
-  color: #666;
+  font-size: 0.75rem;
+  color: #888;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-top: 2px;
@@ -164,11 +173,11 @@
   100% { transform: translateX(-50%); }
 }
 .ma-marquee span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: #bbb;
+  color: #888;
   margin: 0 32px;
   font-family: 'Space Grotesk', sans-serif;
 }
@@ -178,13 +187,14 @@
 .ma-sec {
   padding: 100px 28px;
   font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: hidden;
 }
 .ma-sec-dark { background: #0c0c0c; color: #fff; }
 .ma-sec-light { background: #f8f8f6; }
 .ma-sec-head { margin-bottom: 56px; }
 .ma-sec-head.ma-center { text-align: center; }
 .ma-sec-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2.5px;
@@ -196,6 +206,10 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  color: #111827;
+}
+.ma-sec-dark .ma-sec-head h2 {
+  color: #fff;
 }
 .ma-sec-head p {
   color: #888;
@@ -241,8 +255,8 @@
 }
 .ma-svc:hover::before { transform: scaleX(1); }
 .ma-svc-num {
-  font-size: 0.7rem;
-  color: #ccc;
+  font-size: 0.75rem;
+  color: #999;
   font-weight: 600;
   margin-bottom: 14px;
   letter-spacing: 1px;
@@ -251,10 +265,11 @@
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 8px;
+  color: #111827;
 }
 .ma-svc p {
   font-size: 0.88rem;
-  color: #777;
+  color: #555;
   line-height: 1.6;
 }
 
@@ -266,6 +281,9 @@
   align-items: center;
   max-width: 1120px;
   margin: 0 auto;
+}
+.ma-approach > * {
+  min-width: 0;
 }
 .ma-a-step {
   display: flex;
@@ -290,10 +308,11 @@
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 3px;
+  color: #fff;
 }
 .ma-a-step p {
   font-size: 0.85rem;
-  color: #888;
+  color: #999;
   line-height: 1.5;
 }
 .ma-approach-visual {
@@ -302,9 +321,10 @@
   border-radius: 12px;
   padding: 40px;
   text-align: center;
+  max-width: 100%;
 }
 .ma-av-big {
-  font-size: 4.5rem;
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
   font-weight: 800;
   color: #e74c3c;
   line-height: 1;
@@ -313,25 +333,26 @@
 }
 .ma-av-label {
   font-size: 0.82rem;
-  color: #888;
+  color: #999;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 .ma-av-row {
   display: flex;
   justify-content: center;
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: 24px 32px;
   margin-top: 28px;
 }
 .ma-av-n {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #fff;
   font-family: 'Space Grotesk', sans-serif;
 }
 .ma-av-l {
-  font-size: 0.7rem;
-  color: #666;
+  font-size: 0.75rem;
+  color: #888;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -386,10 +407,11 @@
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 6px;
+  color: #fff;
 }
 .ma-diff p {
   font-size: 0.85rem;
-  color: #777;
+  color: #999;
   line-height: 1.6;
 }
 
@@ -400,11 +422,13 @@
   background: #e74c3c;
   color: #fff;
   font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: hidden;
 }
 .ma-cta-sec h2 {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 700;
   margin-bottom: 10px;
+  color: #fff;
 }
 .ma-cta-sec p {
   font-size: 1rem;
@@ -439,11 +463,40 @@
   .ma-approach,
   .ma-diff-grid {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
   .ma-svc-grid {
     grid-template-columns: 1fr;
   }
   .ma-stat-row {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .ma-w {
+    padding: 0 16px;
+  }
+  .ma-hero {
+    padding: 92px 0 48px;
+  }
+  .ma-sec {
+    padding: 64px 16px;
+  }
+  .ma-sec .ma-w {
+    padding: 0;
+  }
+  .ma-sec-head {
+    margin-bottom: 36px;
+  }
+  .ma-terminal {
+    padding: 18px 16px;
+    font-size: 0.75rem;
+  }
+  .ma-approach-visual {
+    padding: 28px 16px;
+  }
+  .ma-cta-sec {
+    padding: 64px 16px;
   }
 }

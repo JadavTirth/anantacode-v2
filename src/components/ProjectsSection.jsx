@@ -1,24 +1,34 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, GitBranch } from './Icons';
+import { Link } from 'react-router-dom';
+import { ExternalLink } from './Icons';
 
 const projects = [
   {
     title: 'Brahmastra — AI-Powered Firewall',
     desc: 'Real-time intelligent firewall defending web apps from DDoS, SQL Injection, XSS and bot attacks with sub-2ms response. Features live threat feeds, court-admissible attack logs, and automated regional language reporting.',
     tech: ['FastAPI', 'Python (ML)', 'React', 'Redis'],
+    metrics: ['Sub-2ms Latency', 'AI Threat Analysis', 'Real-Time WAF'],
     img: '/brahmastra-dashboard.jpg',
     color: '#FF3B3B',
     bgColor: '#0f1117',
-    link: '#',
+    primaryLabel: 'Product Overview',
+    primaryHref: '/brahmastra.html',
+    secondaryLabel: 'Live Demo',
+    secondaryHref: '/brahmastra-demo.html',
   },
   {
     title: 'Krushi Mart — Farmer\'s Digital Marketplace',
     desc: 'A React Native (Expo) mobile app for farmers to buy farming essentials (medicines, fertilizers, pesticides) and connect via a Farmer Community — with posts, likes & comments. Supports English, Hindi & Gujarati via i18next.',
     tech: ['React Native', 'Expo', 'Supabase', 'i18next'],
+    metrics: ['3 Languages Native', 'Real-time Feeds', 'Offline Sync Ready'],
     img: '/krushimart-app.jpg',
     color: '#10b981',
     bgColor: '#e8f5e9',
-    link: '#',
+    primaryLabel: 'Mobile Solutions',
+    primaryHref: '/services/mobile-apps',
+    primaryRoute: true,
+    secondaryLabel: 'Request Demo',
+    secondaryHref: '#contact',
     portrait: true,
   },
 ];
@@ -60,13 +70,29 @@ export default function ProjectsSection() {
                     e.target.style.display = 'none';
                   }}
                 />
-                {/* Colour fallback gradient shown by onError */}
               </div>
 
               {/* Content */}
               <div className={`p-5 md:p-7 flex flex-col justify-center ${i % 2 !== 0 ? 'md:order-1' : ''}`}>
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">{proj.title}</h3>
-                <p className="text-gray-500 text-sm md:text-base leading-relaxed mb-5">{proj.desc}</p>
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">{proj.title}</h3>
+                <p className="text-gray-500 text-sm md:text-base leading-relaxed mb-4">{proj.desc}</p>
+
+                {/* Metrics */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {proj.metrics.map((m) => (
+                    <span
+                      key={m}
+                      className="text-xs font-extrabold px-2.5 py-1 rounded-md border tracking-wide uppercase"
+                      style={{
+                        background: `${proj.color}08`,
+                        color: proj.color,
+                        borderColor: `${proj.color}25`
+                      }}
+                    >
+                      ✦ {m}
+                    </span>
+                  ))}
+                </div>
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {proj.tech.map((t) => (
@@ -76,27 +102,28 @@ export default function ProjectsSection() {
                   ))}
                 </div>
 
-                <div className="flex gap-3">
-                  {proj.link && proj.link !== '#' ? (
-                    <a
-                      href={proj.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary text-sm py-2 px-5 flex items-center gap-2"
+                <div className="flex flex-wrap gap-3">
+                  {proj.primaryRoute ? (
+                    <Link
+                      to={proj.primaryHref}
+                      className="btn-primary text-sm py-2.5 px-5 min-h-[44px] flex items-center gap-2"
                     >
-                      Live Preview <ExternalLink size={15} />
-                    </a>
+                      {proj.primaryLabel} <ExternalLink size={15} />
+                    </Link>
                   ) : (
-                    <button
-                      className="btn-primary text-sm py-2 px-5 flex items-center gap-2 opacity-50 cursor-not-allowed"
-                      disabled
+                    <a
+                      href={proj.primaryHref}
+                      className="btn-primary text-sm py-2.5 px-5 min-h-[44px] flex items-center gap-2"
                     >
-                      Coming Soon <ExternalLink size={15} />
-                    </button>
+                      {proj.primaryLabel} <ExternalLink size={15} />
+                    </a>
                   )}
-                  <button className="btn-secondary text-sm py-2 px-4">
-                    <GitBranch size={18} />
-                  </button>
+                  <a
+                    href={proj.secondaryHref}
+                    className="btn-secondary text-sm py-2.5 px-5 min-h-[44px] flex items-center gap-2"
+                  >
+                    {proj.secondaryLabel}
+                  </a>
                 </div>
               </div>
             </motion.div>

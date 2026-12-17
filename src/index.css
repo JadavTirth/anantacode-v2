@@ -13,7 +13,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold text-gray-900;
+    @apply font-heading font-bold;
   }
 
   a { @apply no-underline; }
@@ -48,7 +48,7 @@
   }
 
   /* ── Section ─────────────────── */
-  .section { @apply py-24 relative; }
+  .section { @apply py-12 md:py-24 relative; }
 
   /* ── Container ───────────────── */
   .container-main {

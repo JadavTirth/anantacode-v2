@@ -94,7 +94,7 @@ function Card({ card, index, inView }) {
               <>{card.metric}{card.suffix}</>
             )}
           </p>
-          <p className="text-[11px] text-gray-400 font-medium mt-0.5 truncate max-w-[130px]">
+          <p className="text-xs text-gray-500 font-medium mt-0.5 truncate max-w-[130px]">
             {card.metricLabel}
           </p>
         </div>
@@ -111,7 +111,7 @@ function Card({ card, index, inView }) {
             transition={{ duration: 1.4, delay: index * 0.1 + 0.3, ease: [0.4, 0, 0.2, 1] }}
           />
         </div>
-        <span className="text-[11px] font-bold" style={{ color: card.color }}>{card.bar}%</span>
+        <span className="text-xs font-bold" style={{ color: card.color }}>{card.bar}%</span>
       </div>
 
       {/* Text */}
@@ -123,7 +123,7 @@ function Card({ card, index, inView }) {
       {/* Tags */}
       <div className="flex flex-wrap gap-1.5 mt-auto">
         {card.tags.map((t) => (
-          <span key={t} className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
+          <span key={t} className="text-xs font-semibold px-2.5 py-1 rounded-full"
             style={{ background: `${card.color}12`, color: card.color, border: `1px solid ${card.color}22` }}>
             {t}
           </span>
@@ -151,7 +151,7 @@ export default function WhyChooseUs() {
   }, []);
 
   return (
-    <section ref={ref} className="section bg-white">
+    <section id="whyChooseUs" ref={ref} className="section bg-white">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -186,17 +186,22 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Dots */}
-        <div className="md:hidden flex justify-center gap-2 mt-4">
-          {cards.map((_, i) => (
+        <div className="md:hidden flex justify-center gap-1 mt-2">
+          {cards.map((c, i) => (
             <button
-              key={i}
+              key={c.title}
+              type="button"
+              aria-label={`View ${c.title}`}
               onClick={() => {
                 const el = trackRef.current;
                 if (el) el.scrollTo({ left: i * el.offsetWidth * 0.88, behavior: 'smooth' });
               }}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${i === dot ? 'bg-red-primary scale-125' : 'bg-gray-300'
-                }`}
-            />
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full"
+            >
+              <span
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === dot ? 'bg-red-primary scale-125' : 'bg-gray-300'}`}
+              />
+            </button>
           ))}
         </div>
       </div>

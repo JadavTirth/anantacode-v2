@@ -1,34 +1,14 @@
 import { useEffect, useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
-/* ── Typewriter hook ─────────────────── */
-const WORDS = ['MVP Development', 'SaaS Engineering', 'AI Automation', 'Conversion-Focused Design', 'Startup Scaling', 'Secure Infrastructure'];
-
-function useTypewriter(words, speed = 80, pause = 1800) {
-  const [display, setDisplay] = useState('');
-  const [wordIdx, setWordIdx] = useState(0);
-  const [charIdx, setCharIdx] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = words[wordIdx];
-    let timer;
-    if (!deleting && charIdx < current.length) {
-      timer = setTimeout(() => setCharIdx(c => c + 1), speed);
-    } else if (!deleting && charIdx === current.length) {
-      timer = setTimeout(() => setDeleting(true), pause);
-    } else if (deleting && charIdx > 0) {
-      timer = setTimeout(() => setCharIdx(c => c - 1), speed / 2);
-    } else {
-      setDeleting(false);
-      setWordIdx(i => (i + 1) % words.length);
-    }
-    setDisplay(current.slice(0, charIdx));
-    return () => clearTimeout(timer);
-  }, [charIdx, deleting, wordIdx, words, speed, pause]);
-
-  return display;
-}
+const WORDS = [
+  'MVP Development',
+  'SaaS Engineering',
+  'AI Automation',
+  'Conversion-Focused Design',
+  'Startup Scaling',
+  'Secure Infrastructure'
+];
 
 /* ── Floating particles ──────────────── */
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
@@ -51,18 +31,25 @@ const PILLS = [
   { label: 'TypeScript', x: 12, y: 80, delay: 1.2 },
 ];
 
-
-
 export default function HeroSection({ onCtaClick }) {
-  const typed = useTypewriter(WORDS);
+  const [wordIdx, setWordIdx] = useState(0);
   const canvasRef = useRef(null);
 
-  /* ── Animated canvas mesh ── */
+  /* ── Word Rotator Cycle ── */
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setWordIdx((prev) => (prev + 1) % WORDS.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
+
+  /* ── Animated canvas mesh with mouse interaction ── */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let animId;
+    let mouse = { x: null, y: null };
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;
@@ -71,11 +58,25 @@ export default function HeroSection({ onCtaClick }) {
     resize();
     window.addEventListener('resize', resize);
 
-    const DOTS = Array.from({ length: 60 }, () => ({
+    const handleMouseMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    };
+
+    const handleMouseLeave = () => {
+      mouse.x = null;
+      mouse.y = null;
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    canvas.addEventListener('mouseleave', handleMouseLeave);
+
+    const DOTS = Array.from({ length: 65 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
       r: Math.random() * 1.5 + 0.5,
     }));
 
@@ -90,6 +91,23 @@ export default function HeroSection({ onCtaClick }) {
         ctx.fillStyle = 'rgba(255,59,59,0.35)';
         ctx.fill();
       });
+
+      // Draw lines to mouse cursor
+      if (mouse.x !== null && mouse.y !== null) {
+        DOTS.forEach(d => {
+          const dx = d.x - mouse.x;
+          const dy = d.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 155) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255,59,59,${0.25 * (1 - dist / 155)})`;
+            ctx.lineWidth = 0.75;
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        });
+      }
 
       // Connect nearby dots
       for (let i = 0; i < DOTS.length; i++) {
@@ -110,7 +128,12 @@ export default function HeroSection({ onCtaClick }) {
       animId = requestAnimationFrame(draw);
     };
     draw();
-    return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', resize); };
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handleMouseMove);
+      canvas.removeEventListener('mouseleave', handleMouseLeave);
+    };
   }, []);
 
   return (
@@ -181,7 +204,7 @@ export default function HeroSection({ onCtaClick }) {
 
       {/* ── Main content ── */}
       <div className="relative container-main z-10">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
 
           {/* Badge */}
           <motion.div
@@ -202,65 +225,62 @@ export default function HeroSection({ onCtaClick }) {
           <motion.h1
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-heading font-extrabold leading-tight mb-3 sm:mb-4"
-            style={{ fontSize: 'clamp(1.8rem, 6vw, 4.5rem)', color: '#ffffff' }}
+            className="font-heading font-extrabold leading-tight mb-4 sm:mb-6 text-center flex flex-col items-center justify-center w-full"
+            style={{ fontSize: 'clamp(1.7rem, 5.5vw, 4.2rem)', color: '#ffffff' }}
           >
-            We Build
-            <br />
-            <span
-              className="relative inline-block"
-              style={{
-                background: 'linear-gradient(135deg,#FF3B3B 0%,#FF8C69 50%,#FF3B3B 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              {typed}
-              {/* Cursor blink */}
-              <span
-                className="inline-block w-[3px] ml-1 align-middle"
-                style={{
-                  background: '#FF3B3B',
-                  height: '0.8em',
-                  animation: 'cursorBlink 0.8s step-end infinite',
-                }}
-              />
-            </span>
+            <span className="block mb-1">We Build</span>
+            <div className="relative min-h-[1.35em] w-full overflow-hidden flex items-center justify-center px-2">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={wordIdx}
+                  initial={{ y: 32, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -32, opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="inline-block text-center"
+                  style={{
+                    background: 'linear-gradient(135deg,#FF3B3B 0%,#FF8C69 50%,#FF3B3B 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  {WORDS[wordIdx]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
           </motion.h1>
 
           {/* Sub */}
           <motion.p
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="text-base sm:text-lg mb-6 sm:mb-8 max-w-xl mx-auto leading-relaxed"
-            style={{ color: 'rgba(255,255,255,0.55)' }}
+            className="text-base sm:text-lg mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed"
+            style={{ color: 'rgba(255,255,255,0.65)' }}
           >
-            We develop secure, scalable, and high-performance
-            web platforms for startups and businesses —
-            combining modern development with cybersecurity expertise.
+            We help startups build scalable SaaS products & MVPs 3x faster with expert design, high-performance engineering, and enterprise-grade security.
           </motion.p>
 
           {/* CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-row gap-2 sm:gap-4 justify-center mb-8 sm:mb-10"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-8 sm:mb-10 w-full max-w-md mx-auto"
           >
             <button
               onClick={onCtaClick}
-              className="px-4 py-2.5 sm:px-8 sm:py-4 rounded-xl font-heading font-bold text-white text-xs sm:text-base
-                         transition-all duration-300 hover:-translate-y-1 whitespace-nowrap"
+              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl font-heading font-bold text-white text-sm sm:text-base
+                         transition-all duration-300 hover:-translate-y-1 whitespace-nowrap text-center"
               style={{
                 background: 'linear-gradient(135deg,#FF3B3B 0%,#FF6B6B 100%)',
                 boxShadow: '0 8px 32px rgba(255,59,59,0.4)',
               }}
             >
-              Start Your Project →
+              Book Free Consultation →
             </button>
             <a
               href="#projects"
-              className="px-4 py-2.5 sm:px-8 sm:py-4 rounded-xl font-heading font-semibold text-xs sm:text-base
+              className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl font-heading font-semibold text-sm sm:text-base text-center
                          transition-all duration-300 hover:-translate-y-1 whitespace-nowrap"
               style={{
                 background: 'rgba(255,255,255,0.05)',
@@ -273,11 +293,11 @@ export default function HeroSection({ onCtaClick }) {
             </a>
           </motion.div>
 
-          {/* Trust features */}
+          {/* Trust features — hidden on mobile to reduce landing clutter */}
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6"
+            className="hidden sm:grid grid-cols-3 gap-4 pt-6 w-full"
             style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
           >
             {[
@@ -287,7 +307,7 @@ export default function HeroSection({ onCtaClick }) {
             ].map((feature, i) => (
               <div 
                 key={i} 
-                className="group relative p-4 sm:p-6 rounded-2xl transition-transform duration-300 hover:-translate-y-2 text-left"
+                className="group relative p-4 rounded-2xl transition-transform duration-300 hover:-translate-y-2 text-left"
                 style={{
                   background: 'rgba(255,255,255,0.03)',
                   border: '1px solid rgba(255,255,255,0.05)',
@@ -302,8 +322,8 @@ export default function HeroSection({ onCtaClick }) {
                     border: '1px solid rgba(255,59,59,0.3)',
                   }}
                 />
-                <h3 className="text-white font-bold mb-1 sm:mb-2 text-sm sm:text-[15px]">{feature.title}</h3>
-                <p className="text-[12px] sm:text-[13px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>{feature.desc}</p>
+                <h3 className="text-white font-bold mb-1.5 text-xs md:text-sm">{feature.title}</h3>
+                <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>{feature.desc}</p>
               </div>
             ))}
           </motion.div>
@@ -320,10 +340,6 @@ export default function HeroSection({ onCtaClick }) {
         @keyframes particleFloat {
           0%, 100% { transform: translateY(0px); opacity: var(--op, 0.2); }
           50%       { transform: translateY(-15px); }
-        }
-        @keyframes cursorBlink {
-          0%, 100% { opacity: 1; }
-          50%       { opacity: 0; }
         }
       `}</style>
     </section>

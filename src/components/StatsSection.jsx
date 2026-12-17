@@ -50,7 +50,7 @@ export default function StatsSection() {
       <section className="relative overflow-hidden py-5 bg-gray-100">
         {/* Subtle center glow */}
         <div className="text-center mb-4">
-          <span className="text-[10px] font-black uppercase tracking-[0.3em]"
+          <span className="text-xs font-black uppercase tracking-[0.25em]"
             style={{ color: '#FF3B3B' }}>
             ◆ &nbsp; Technologies We Work With &nbsp; ◆
           </span>

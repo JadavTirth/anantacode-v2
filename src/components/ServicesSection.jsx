@@ -125,7 +125,7 @@ export default function ServicesSection() {
                 <h3 className="relative text-lg font-bold text-gray-900 pointer-events-none">{svc.title}</h3>
                 <p className="relative text-gray-500 text-sm leading-relaxed flex-1 pointer-events-none">{svc.desc}</p>
 
-                {/* Arrow link — slides up on hover */}
+                {/* Arrow link — always visible for touch & keyboard, slides subtly on hover */}
                 <a
                   href={svc.route || '#contact'}
                   onClick={(e) => {
@@ -134,12 +134,11 @@ export default function ServicesSection() {
                       navigate(svc.route);
                     }
                   }}
-                  className="relative text-sm font-semibold flex items-center gap-1
-                             opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0
-                             transition-all duration-300 mt-auto"
+                  className="relative text-sm font-semibold inline-flex items-center gap-1.5 min-h-[44px] pr-2
+                             transition-transform duration-300 group-hover:translate-x-1 mt-auto"
                   style={{ color: svc.iconBg }}
                 >
-                  Get Started
+                  Get Started <span aria-hidden="true">→</span>
                 </a>
               </GlareHover>
             </motion.div>

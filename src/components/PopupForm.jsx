@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send } from './Icons';
 
@@ -12,6 +12,15 @@ const perks = [
 export default function PopupForm({ isVisible, onClose }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isVisible, onClose]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -109,21 +118,28 @@ export default function PopupForm({ isVisible, onClose }) {
             </div>
 
             {/* ── RIGHT PANEL — form ── */}
-            <div className="flex-1 flex flex-col bg-white relative p-8">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="popup-form-title"
+              className="flex-1 flex flex-col bg-white relative p-6 sm:p-8"
+            >
               {/* Close */}
               <button
+                type="button"
                 onClick={onClose}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100
-                           flex items-center justify-center text-gray-400
+                aria-label="Close consultation modal"
+                className="absolute top-3 right-3 w-11 h-11 rounded-full bg-gray-100
+                           flex items-center justify-center text-gray-500
                            hover:bg-red-50 hover:text-red-500 transition-all duration-200"
               >
-                <X size={15} />
+                <X size={18} />
               </button>
 
               {/* Heading */}
-              <div className="mb-6">
+              <div className="mb-6 pr-10">
                 <p className="text-xs font-bold text-red-500 uppercase tracking-widest mb-1">Free Consultation</p>
-                <h3 className="text-2xl font-extrabold font-heading text-gray-900 leading-tight">
+                <h3 id="popup-form-title" className="text-2xl font-extrabold font-heading text-gray-900 leading-tight">
                   Start Your Project
                 </h3>
                 <p className="text-gray-400 text-sm mt-1">We respond to every message, guaranteed.</p>
@@ -164,8 +180,8 @@ export default function PopupForm({ isVisible, onClose }) {
                       type="text" required value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="John Doe"
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm
-                                 text-gray-900 placeholder-gray-300
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-base sm:text-sm
+                                 text-gray-900 placeholder-gray-400
                                  focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-400/20
                                  transition-all duration-200"
                     />
@@ -178,8 +194,8 @@ export default function PopupForm({ isVisible, onClose }) {
                       type="tel" required value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+91 8888229999"
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm
-                                 text-gray-900 placeholder-gray-300
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-base sm:text-sm
+                                 text-gray-900 placeholder-gray-400
                                  focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-400/20
                                  transition-all duration-200"
                     />
@@ -192,8 +208,8 @@ export default function PopupForm({ isVisible, onClose }) {
                       type="email" required value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="john@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm
-                                 text-gray-900 placeholder-gray-300
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-base sm:text-sm
+                                 text-gray-900 placeholder-gray-400
                                  focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-400/20
                                  transition-all duration-200"
                     />
@@ -206,8 +222,8 @@ export default function PopupForm({ isVisible, onClose }) {
                       required value={form.message} rows={3}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="We need a web app that..."
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm
-                                 text-gray-900 placeholder-gray-300 resize-none
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-base sm:text-sm
+                                 text-gray-900 placeholder-gray-400 resize-none
                                  focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-400/20
                                  transition-all duration-200"
                     />

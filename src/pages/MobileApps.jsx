@@ -61,7 +61,7 @@ export default function MobileApps() {
                 <div className="ma-stat-row">
                   <div className="ma-stat">
                     <div className="ma-stat-n">20+</div>
-                    <div className="ma-stat-l">Apps Launched</div>
+                    <div className="ma-stat-l">Projects Delivered</div>
                   </div>
                   <div className="ma-stat">
                     <div className="ma-stat-n">60 FPS</div>
@@ -154,7 +154,7 @@ export default function MobileApps() {
                 <div className="ma-av-row">
                   <div className="ma-av-item">
                     <div className="ma-av-n">20+</div>
-                    <div className="ma-av-l">Apps</div>
+                    <div className="ma-av-l">Projects</div>
                   </div>
                   <div className="ma-av-item">
                     <div className="ma-av-n">&lt;3wk</div>
